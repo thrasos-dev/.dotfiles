@@ -9,7 +9,7 @@ Each directory represents a "package" that can be independently managed:
 - `vim/` - Vim configuration (.vimrc)
 - `nvim/` - Neovim configuration 
 - `ghostty/` - Ghostty terminal configuration
-- `claude/` - Claude Code global config (`~/.claude/CLAUDE.md` and `settings.json`)
+- `claude/` - Claude Code global config (`~/.claude/AGENTS.md` and `settings.json`)
 - `herdr/` - Herdr config (`~/.config/herdr/config.toml`) and the tab-title plugin
 
 ## Setup

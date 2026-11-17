@@ -1,7 +1,7 @@
 # Global preferences
 
 Personal, cross-project preferences. These apply in every project unless a project's own
-`CLAUDE.md` or explicit instructions override them.
+`AGENTS.md` or explicit instructions override them.
 
 ## Package manager
 

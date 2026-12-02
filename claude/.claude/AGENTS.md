@@ -13,3 +13,13 @@ Personal, cross-project preferences. These apply in every project unless a proje
 
 - **frontend-design** — use it when designing UI: building pages, layouts, or
   reshaping an existing interface.
+
+## Cleaning up
+
+- Remove what you made once its work is done, in the same session: worktrees and their branches
+  once merged or released, and scratch files, screenshots and browser snapshots left in a repo.
+  Check a worktree has nothing uncommitted or unpushed first.
+- Work that waits for a later step, such as a branch pushed on release day, is removed in that
+  step. Write the removal into its plan or scheduled task.
+- Keep temporary files out of repos. Use the session's scratch folder.
+- Never remove the owner's worktrees, branches, stashes or uncommitted files without asking.

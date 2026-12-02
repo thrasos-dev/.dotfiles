@@ -4,12 +4,70 @@
     "pr": "",
     "sessionUrl": false
   },
-  "enabledPlugins": {
-    "context7@claude-plugins-official": true,
-    "posthog@claude-plugins-official": true,
-    "stripe@claude-plugins-official": true,
-    "swift-lsp@claude-plugins-official": true
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/thrasos/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.config/herdr/plugins/tab-title/tab-title.sh\" wait",
+            "timeout": 45,
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.config/herdr/plugins/tab-title/tab-title.sh\" wait",
+            "timeout": 45,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.config/herdr/plugins/tab-title/tab-title.sh\"",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ]
   },
+  "enabledPlugins": {
+    "posthog@claude-plugins-official": false,
+    "stripe@claude-plugins-official": false,
+    "swift-lsp@claude-plugins-official": false,
+    "context7@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {},
   "alwaysThinkingEnabled": true,
   "effortLevel": "xhigh",
   "modelSettings": {
@@ -23,6 +81,5 @@
   "theme": "auto",
   "preferredNotifChannel": "terminal_bell",
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
-  "hooks": {"SessionStart":[{"matcher":"^(startup|resume|clear|compact|fork)$","hooks":[{"type":"command","command":"bash '/Users/thrasos/.claude/hooks/herdr-agent-state.sh' session","timeout":10}]},{"hooks":[{"type":"command","command":"sh \"$HOME/.config/herdr/plugins/tab-title/tab-title.sh\" wait","timeout":45,"async":true}]}],"UserPromptSubmit":[{"hooks":[{"type":"command","command":"sh \"$HOME/.config/herdr/plugins/tab-title/tab-title.sh\" wait","timeout":45,"async":true}]}],"Stop":[{"hooks":[{"type":"command","command":"sh \"$HOME/.config/herdr/plugins/tab-title/tab-title.sh\"","timeout":10,"async":true}]}]}
+  "voiceEnabled": true
 }

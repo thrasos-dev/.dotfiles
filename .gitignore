@@ -94,6 +94,15 @@
 !herdr/.config/herdr/plugins/tab-title/herdr-plugin.toml
 !herdr/.config/herdr/plugins/tab-title/tab-title.sh
 
+# Mole package
+!mole/
+!mole/.config/
+!mole/.config/mole/
+!mole/.config/mole/purge_paths
+!mole/Library/
+!mole/Library/LaunchAgents/
+!mole/Library/LaunchAgents/local.mole-weekly-cleanup.plist
+
 # Ignore .DS_Store files everywhere
 **/.DS_Store
 .DS_Store

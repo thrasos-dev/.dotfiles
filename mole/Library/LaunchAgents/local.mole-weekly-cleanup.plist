@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Weekly Mole cleanup, Sundays at 12:00 (or on wake if the Mac was asleep).
+  mo clean clears user caches, logs and temp files; mo purge removes build
+  output from projects in the purge_paths folders with no activity for 7+ days.
+
+  The latest run's output goes to ~/.local/state/mole-weekly-cleanup/run.log and
+  `mo history` lists every run. The log is redirected in the command, not with
+  StandardOutPath, because launchd doesn't expand $HOME and mo clean deletes
+  files under ~/Library/Logs.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.mole-weekly-cleanup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>log="$HOME/.local/state/mole-weekly-cleanup"; mkdir -p "$log" &amp;&amp; exec &gt;"$log/run.log" 2&gt;&amp;1; date; mo clean; mo purge --yes</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>12</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <!-- Not Background: its disk throttling made mo purge skip most projects. -->
+  <key>ProcessType</key>
+  <string>Standard</string>
+  <key>Nice</key>
+  <integer>10</integer>
+</dict>
+</plist>

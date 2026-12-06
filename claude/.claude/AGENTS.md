@@ -18,6 +18,7 @@ Personal, cross-project preferences. These apply in every project unless a proje
 
 - Commit and push your finished work without asking first, in every repo. Commit only the changes
   you made, never the owner's own uncommitted work.
+- Commit and push to `main`, unless told to use a separate branch.
 
 ## Cleaning up
 

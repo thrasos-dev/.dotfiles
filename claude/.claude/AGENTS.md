@@ -14,6 +14,11 @@ Personal, cross-project preferences. These apply in every project unless a proje
 - **frontend-design** — use it when designing UI: building pages, layouts, or
   reshaping an existing interface.
 
+## Commits
+
+- Commit and push your finished work without asking first, in every repo. Commit only the changes
+  you made, never the owner's own uncommitted work.
+
 ## Cleaning up
 
 - Remove what you made once its work is done, in the same session: worktrees and their branches
